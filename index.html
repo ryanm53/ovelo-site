@@ -78,7 +78,7 @@
           </div>
         </div>
 
-        <figure class="mock reveal" role="group" aria-label="Sample of the Ovelo app with made-up class content. It plays a short story: a lecture is recorded and written out, one line the professor said would be on the midterm is flagged, and later the student asks questions, checks an answer against the lecture, takes a practice test and works out a grade.">
+        <figure class="mock reveal" role="group" aria-label="Sample of the Ovelo app with made-up class content. It plays a short story: a lecture is recorded and written out, one line the professor said would be on the midterm is flagged, and the lecture is saved to its class. Later, in that class&rsquo;s chat, the student asks questions, opens the lecture line an answer came from, takes a practice test and works out a grade.">
           <div class="mock-bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <button class="mock-replay" type="button">Replay</button>
@@ -100,40 +100,70 @@
               <div class="m-rec"><i></i><span class="m-rec-idle">Record</span><span class="m-rec-live">Stop</span></div>
             </aside>
 
-            <div class="m-main">
-              <div class="m-head">
-                <div>
-                  <div class="m-title">Supply and demand</div>
-                  <div class="m-meta"><span class="m-meta-done">Econ 101 &middot; Tue Oct 6 &middot; 52 min</span><span class="m-meta-live"><i></i>Recording <b>00:00</b></span></div>
+            <div class="m-stage">
+              <!-- 1. The lecture, as it records -->
+              <section class="m-view v-lec" aria-hidden="true">
+                <div class="m-head">
+                  <div>
+                    <div class="m-title">Supply and demand</div>
+                    <div class="m-meta"><span class="m-meta-done">Econ 101 &middot; Tue Oct 6 &middot; 52 min</span><span class="m-meta-live"><i></i>Recording <b>00:00</b></span></div>
+                  </div>
+                  <div class="m-tabs"><span>Summary</span><span class="is-on">Transcript</span></div>
                 </div>
-                <div class="m-tabs" aria-hidden="true"><span>Summary</span><span class="is-on">Transcript</span></div>
-              </div>
-              <div class="m-lines">
-                <div class="m-line" data-t="00:02"><time>00:02</time><p>Today: why prices go up and down.</p></div>
-                <div class="m-line" data-t="04:14"><time>04:14</time><p>When the price goes up, people buy less. That is demand.</p></div>
-                <div class="m-line is-flag" data-t="11:31"><time>11:31</time><p>This will be on the midterm. Know supply, demand, and equilibrium.<span class="flag">Flagged by your professor</span></p></div>
-                <div class="m-line" data-t="18:47"><time>18:47</time><p>The price settles where supply meets demand. We call that the equilibrium.</p></div>
-                <div class="m-line" data-t="26:05"><time>26:05</time><p>Read chapter three before Thursday.</p></div>
-                <div class="m-line m-fade" data-t="31:40"><time>31:40</time><p>Next, what happens when the government caps a price.</p></div>
-              </div>
-            </div>
+                <div class="m-lines">
+                  <div class="m-line" data-t="00:02"><time>00:02</time><p>Today: why prices go up and down.</p></div>
+                  <div class="m-line" data-t="04:14"><time>04:14</time><p>When the price goes up, people buy less. That is demand.</p></div>
+                  <div class="m-line is-flag" data-t="11:31"><time>11:31</time><p>This will be on the midterm. Know supply, demand, and equilibrium.<span class="flag">Flagged by your professor</span></p></div>
+                  <div class="m-line" data-t="18:47"><time>18:47</time><p>The price settles where supply meets demand. We call that the equilibrium.</p></div>
+                  <div class="m-line" data-t="26:05"><time>26:05</time><p>Read chapter three before Thursday.</p></div>
+                  <div class="m-line m-fade" data-t="31:40"><time>31:40</time><p>Next, what happens when the government caps a price.</p></div>
+                </div>
+              </section>
 
-            <aside class="m-ask">
-              <div class="m-label">Ask &middot; Econ 101</div>
-              <div class="m-thread">
-                <div class="m-q">What&rsquo;s actually on the midterm?</div>
-                <div class="m-a">
-                  <p>Supply, demand, and equilibrium. Your professor said so on Oct 6 at 11:31.</p>
-                  <button class="cite" type="button" data-jump="11:31">Oct 6 &middot; 11:31</button>
+              <!-- 2. The class it was saved to -->
+              <section class="m-view v-class" aria-hidden="true">
+                <div class="c-head"><i class="m-dot d1"></i><span class="m-title">Econ 101</span></div>
+                <div class="m-input c-ask"><em class="m-input-t" data-idle="Ask about this class">Ask about this class</em><span>&crarr;</span></div>
+                <p class="c-knows">Knows your lectures and your syllabus.</p>
+                <div class="c-tabs"><span>Chats</span><span class="is-on">Lectures</span><span>Work</span><span>Due</span><span>Materials</span></div>
+                <div class="c-list">
+                  <div class="c-row is-later"><b>Price ceilings</b><span>Tue Oct 20 &middot; 49 min</span></div>
+                  <div class="c-row is-later"><b>Elasticity</b><span>Tue Oct 13 &middot; 51 min</span></div>
+                  <div class="c-row is-new"><b>Supply and demand</b><em>New</em><span>Tue Oct 6 &middot; 52 min</span></div>
+                  <div class="c-row"><b>Scarcity and choice</b><span>Thu Oct 1 &middot; 50 min</span></div>
                 </div>
-              </div>
-              <div class="m-input"><em class="m-input-t" data-idle="Ask about this class">Ask about this class</em><span aria-hidden="true">&crarr;</span></div>
-              <div class="m-chips">
-                <button class="chip" type="button" data-ask="catchup">Catch me up</button>
-                <button class="chip" type="button" data-ask="midterm">What&rsquo;s on the midterm?</button>
-                <button class="chip" type="button" data-ask="grade">What do I need for an A-?</button>
-              </div>
-            </aside>
+              </section>
+
+              <!-- 3. The class chat -->
+              <section class="m-view v-chat on">
+                <div class="k-head"><i class="m-dot d1"></i><b>Econ 101</b><span>Class chat</span></div>
+                <div class="m-thread">
+                  <div class="x">
+                    <div class="m-q">What&rsquo;s actually on the midterm?</div>
+                    <div class="m-a">
+                      <p>Supply, demand, and equilibrium. Your professor said so on Oct 6 at 11:31.</p>
+                      <button class="cite" type="button" data-jump="11:31">Oct 6 &middot; 11:31</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="m-input k-ask"><em class="m-input-t" data-idle="Ask about this class">Ask about this class</em><span aria-hidden="true">&crarr;</span></div>
+                <div class="m-chips">
+                  <button class="chip" type="button" data-ask="catchup">Catch me up</button>
+                  <button class="chip" type="button" data-ask="midterm">What&rsquo;s on the midterm?</button>
+                  <button class="chip" type="button" data-ask="grade">What do I need for an A-?</button>
+                </div>
+              </section>
+
+              <!-- The lecture a citation points to -->
+              <aside class="m-src">
+                <div class="src-h">
+                  <div><b>Supply and demand</b><span>Econ 101 &middot; Tue Oct 6 &middot; Transcript</span></div>
+                  <button class="src-x" type="button" aria-label="Close the lecture">&times;</button>
+                </div>
+                <div class="m-lines src-lines"></div>
+              </aside>
+              <div class="m-toast" aria-hidden="true">Saved to Econ 101</div>
+            </div>
 
             <div class="m-cursor" aria-hidden="true"><svg viewBox="0 0 20 22" width="20" height="22"><path d="M2 1.5v16l4.4-4 2.8 6.6 2.7-1.2-2.8-6.4h6z" fill="var(--head)" stroke="var(--raised)" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
           </div>
