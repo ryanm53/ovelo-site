@@ -529,6 +529,9 @@ html:not(.js) .mock-replay, html:not(.js) .m-chips, .m-cursor { display: none; }
 .foot { border-top: 1px solid var(--line); background: var(--bg); padding: 48px 0 40px; }
 .foot-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
 .foot-brand p { margin-top: 14px; color: var(--muted); font-size: 15px; }
+.foot-brand { max-width: 52ch; }
+.foot-about strong { font-weight: 600; color: var(--head); }
+.foot-contact a { color: var(--head); text-underline-offset: 3px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 28px; }
 .foot-fine a { color: var(--muted); text-underline-offset: 3px; }
 .foot-fine a:hover { color: var(--head); }
