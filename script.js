@@ -3,15 +3,14 @@
   var root = document.documentElement;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Main button: label and link come from the <html> tag in index.html.
-  //    With no link set, the buttons stay dimmed and cannot be clicked.
+  // 1. Main button: label and link come from each page's own <html> tag.
+  //    With no link set they are plain labels (style.css), not links.
   var label = root.getAttribute('data-cta-label');
   var href = root.getAttribute('data-cta-href');
   document.querySelectorAll('[data-cta]').forEach(function (a) {
     if (label) a.textContent = label;
-    if (!href) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); return; }
+    if (!href) return;
     a.setAttribute('href', href);
-    a.removeAttribute('aria-disabled');
     if (/^https?:/i.test(href)) a.setAttribute('rel', 'noopener');
   });
 
@@ -119,7 +118,7 @@
     // Change the line that says when the scene takes place.
     function setWhen(text) {
       when.classList.add('swap');
-      setTimeout(function () { when.textContent = text; when.classList.remove('swap'); }, calm ? 0 : 300);
+      timers.push(setTimeout(function () { when.textContent = text; when.classList.remove('swap'); }, calm ? 0 : 300));
     }
     // Add to the chat and keep the newest part in view.
     function say(html) {
@@ -169,7 +168,6 @@
         show('chat');
         say('<div class="x"><div class="m-q t">' + a.q + '</div>' + a.html + '</div>');
       });
-      return sent;
     }
 
     // The practice test plays itself: three questions, one wrong, then the score.
@@ -212,7 +210,6 @@
         card.querySelector('.quiz-f').innerHTML = '<p class="quiz-s t">Score <b>' + score + ' of 3</b></p>';
         thread.scrollTop = thread.scrollHeight;
       });
-      return t + 6.8;
     }
 
     // The resting picture: the class chat, with the three questions under the box.
@@ -240,7 +237,7 @@
     function play() {
       rest();
       pointer = !calm && recBtn.offsetParent !== null;
-      mock.classList.remove('is-playing'); void mock.offsetWidth;   // restarts the progress line
+      void mock.offsetWidth;   // restarts the progress line
       mock.classList.add('is-playing', 'is-rec');
       when.textContent = IN_CLASS;
       closeSrc();

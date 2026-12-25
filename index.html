@@ -1,11 +1,12 @@
 <!doctype html>
 <!--
   ============================================================
-  MAIN BUTTON (the one place to change it)
-  Edit the two attributes on the <html> tag just below:
+  MAIN BUTTON
+  Edit the two attributes on the <html> tag just below, and the same two
+  on the <html> tag of privacy.html and terms.html:
     data-cta-label = the words on the button
     data-cta-href  = where the button goes. Leave it empty before launch:
-                     the buttons then show dimmed and cannot be clicked.
+                     the words then show as a plain label, not a button.
   script.js copies them onto every button marked data-cta.
   ============================================================
 -->
@@ -24,12 +25,16 @@
   <meta property="og:url" content="https://oveloapp.com/">
   <meta property="og:title" content="Ovelo: listen in class, study from your own notes">
   <meta property="og:description" content="A lecture recorder and class assistant that keeps your audio on your own computer.">
-  <meta property="og:image" content="https://oveloapp.com/assets/icon-512.png">
-  <meta property="og:image:alt" content="Ovelo icon: a ring above an orange underline">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://oveloapp.com/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ovelo. Listen in class. Ovelo keeps the notes. Beside it, sample lecture notes for a made-up Econ 101 class, with one line marked likely on the test.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ovelo: listen in class, study from your own notes">
   <meta name="twitter:description" content="A lecture recorder and class assistant that keeps your audio on your own computer.">
-  <meta name="twitter:image" content="https://oveloapp.com/assets/icon-512.png">
+  <meta name="twitter:image" content="https://oveloapp.com/assets/og.png">
+  <meta name="twitter:image:alt" content="Ovelo. Listen in class. Ovelo keeps the notes. Beside it, sample lecture notes for a made-up Econ 101 class, with one line marked likely on the test.">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
@@ -51,11 +56,11 @@
       </a>
       <nav class="nav-links" aria-label="Sections">
         <a href="#how">How it works</a>
-        <a href="#tools">Study tools</a>
+        <a href="#shortcuts">Shortcuts</a>
         <a href="#privacy">Privacy</a>
         <a href="#faq">Questions</a>
       </nav>
-      <a class="btn btn-primary btn-sm" data-cta aria-disabled="true">Coming soon</a>
+      <a class="btn btn-primary btn-sm" data-cta>Coming soon</a>
     </div>
   </header>
 
@@ -68,12 +73,12 @@
           <p class="stamp"><span class="stamp-t">00:00</span>For college students</p>
           <h1>Listen in class.<br>Ovelo keeps <br class="br-m">the notes.</h1>
           <div class="hero-side">
-            <p class="lede">Press record and pay attention. Ovelo saves the lecture to your own computer, turns it into a clean transcript, and helps you study from it later.</p>
+            <p class="lede">Ovelo catches what your professor says is on the test, then turns the lecture into practice tests, flashcards, and answers you can check.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" data-cta aria-disabled="true">Coming soon</a>
+              <a class="btn btn-primary" data-cta>Coming soon</a>
               <a class="text-link" href="#how">See how it works <span aria-hidden="true">&darr;</span></a>
             </div>
-            <p class="fine">Launching spring 2027.<br>Your audio never leaves your computer.</p>
+            <p class="fine">Launching spring 2027.<br>For Macs with Apple silicon (M1 or later).<br>Your audio never leaves your computer.</p>
           </div>
         </div>
 
@@ -170,6 +175,26 @@
       </div>
     </section>
 
+    <!-- On the test -->
+    <section class="section" id="flagged" aria-labelledby="flagged-h">
+      <div class="wrap flagged">
+        <div class="sec-head reveal">
+          <p class="stamp"><span class="stamp-t">00:01</span>On the test</p>
+          <h2 id="flagged-h">Your professor said it&rsquo;s on the test. Ovelo caught it.</h2>
+          <p class="sec-sub">When your professor flags something for the exam, Ovelo marks it in your notes. Tap the time to go back to that moment in the lecture.</p>
+        </div>
+        <figure class="fl-card reveal" aria-label="Sample lecture notes with made-up class content: under the heading Likely on the test, one line from an Econ 101 lecture with its time, 11:31.">
+          <div class="fl-head" aria-hidden="true"><b>Supply and demand</b><span>Econ 101 &middot; Tue Oct 6 &middot; Notes</span></div>
+          <p class="fl-k" aria-hidden="true">Likely on the test</p>
+          <div class="fl-line" aria-hidden="true">
+            <p>Know supply, demand, and equilibrium. Said it will be on the midterm.</p>
+            <span class="fl-time"><i></i>11:31</span>
+          </div>
+          <figcaption class="sample-note">Sample with made-up class content.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- Statement -->
     <section class="statement">
       <div class="wrap">
@@ -181,7 +206,7 @@
     <section class="section" id="how" aria-labelledby="how-h">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="stamp"><span class="stamp-t">00:01</span>How it works</p>
+          <p class="stamp"><span class="stamp-t">00:02</span>How it works</p>
           <h2 id="how-h">Press record. Then pay attention.</h2>
         </div>
 
@@ -201,7 +226,7 @@
           <li class="step reveal">
             <div class="step-vis" aria-hidden="true">
               <div class="v-sum">
-                <span class="v-k">Summary</span>
+                <span class="v-k">Notes</span>
                 <span class="v-li">When the price goes up, people buy less.</span>
                 <span class="v-li">The price settles where supply meets demand.</span>
                 <span class="v-flag"><time>11:31</time>This will be on the midterm.</span>
@@ -209,14 +234,14 @@
             </div>
             <p class="step-n">Step 2</p>
             <h3>Read</h3>
-            <p>You get a clean transcript and a short summary. Lines your professor flagged, like &ldquo;this will be on the test,&rdquo; are marked so you can find them fast.</p>
+            <p>You get a clean transcript and short notes. When your professor says &ldquo;this will be on the test,&rdquo; the notes list it with the time, so you can find it fast.</p>
           </li>
           <li class="step reveal">
             <div class="step-vis" aria-hidden="true">
               <div class="v-ask">
-                <span class="v-q">What is due this week?</span>
-                <span class="v-a">Problem set 4 on Thursday. Essay draft on Friday.</span>
-                <span class="v-cites"><span class="cite">Statistics &middot; syllabus</span><span class="cite">Writing 101 &middot; Oct 5</span></span>
+                <span class="v-q">Where does the price settle?</span>
+                <span class="v-a">Where supply meets demand. That point is the equilibrium.</span>
+                <span class="v-cites"><span class="cite">Econ 101 &middot; Oct 6 &middot; 18:47</span></span>
               </div>
             </div>
             <p class="step-n">Step 3</p>
@@ -228,37 +253,53 @@
       </div>
     </section>
 
-    <!-- Study tools -->
-    <section class="section" id="tools" aria-labelledby="tools-h">
+    <!-- Shortcuts -->
+    <section class="section" id="shortcuts" aria-labelledby="shortcuts-h">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="stamp"><span class="stamp-t">00:02</span>Study tools</p>
-          <h2 id="tools-h">Study from what was actually said.</h2>
-          <p class="sec-sub">One tap turns your own lectures into something to study with. Nothing to upload, nothing to paste.</p>
+          <p class="stamp"><span class="stamp-t">00:03</span>Shortcuts</p>
+          <h2 id="shortcuts-h">Study from what was actually said.</h2>
+          <p class="sec-sub">Tap a Shortcut, answer one quick question at most, and start studying. Nothing to upload, nothing to paste.</p>
         </div>
 
         <ul class="tools reveal">
-          <li><span class="t-n">01</span><h3>Practice test</h3><p>Questions written from your lectures, scored when you finish.</p></li>
-          <li><span class="t-n">02</span><h3>Flashcards</h3><p>Cards from your notes that come back on a spaced schedule.</p></li>
-          <li><span class="t-n">03</span><h3>Cheat sheet</h3><p>One page of what matters, sized to print.</p></li>
-          <li><span class="t-n">04</span><h3>Presentation</h3><p>Slides built from the material, ready to edit.</p></li>
-          <li><span class="t-n">05</span><h3>Exam day plan</h3><p>A day-by-day plan that counts down to the test.</p></li>
-          <li><span class="t-n">06</span><h3>Catch me up</h3><p>The short version of your recent lectures.</p></li>
-          <li><span class="t-n">07</span><h3>Discussion post</h3><p>A starting draft grounded in what was covered in class.</p></li>
-          <li><span class="t-n">08</span><h3>Grade calculator</h3><p>Uses the weights in your syllabus to show what you need.</p></li>
+          <li><span class="t-n">01</span><h3>Study guide</h3><p>What to know, key terms and practice questions, sized to how ready you feel.</p></li>
+          <li><span class="t-n">02</span><h3>Flashcards</h3><p>A set that fits the time you have. Cards come back on a spaced schedule.</p></li>
+          <li><span class="t-n">03</span><h3>Practice test</h3><p>A warm-up, or as hard as the real one. Scored when you finish.</p></li>
+          <li><span class="t-n">04</span><h3>What&rsquo;s due</h3><p>Today, tomorrow and this week, from your Canvas calendar or what you add.</p></li>
         </ul>
+        <div class="sample-q">
+          <div class="sample-q-say reveal">
+            <h3>A question from the Econ lecture.</h3>
+            <p>Practice tests are written from your own notes. In Practice mode each answer is checked right away, with the reason.</p>
+          </div>
+          <figure class="q-card reveal" aria-label="Sample practice question with made-up class content">
+            <div class="q-top"><span>3 / 10</span><span class="tag">Practice</span></div>
+            <p class="q-topic">Equilibrium</p>
+            <p class="q-text">In a market, where does the price settle?</p>
+            <ol class="q-opts">
+              <li>Where demand is highest</li>
+              <li class="is-right">Where supply meets demand<span class="q-mark">Correct</span></li>
+              <li>Where supply is lowest</li>
+              <li>Wherever sellers set it</li>
+            </ol>
+            <p class="q-why">Supply and demand balance at that price. It is called the equilibrium.</p>
+            <figcaption class="sample-note">Sample with made-up class content.</figcaption>
+          </figure>
+        </div>
+        <p class="also reveal"><b>Also in Ovelo</b> Explain it simpler, Essay outline, Cheat sheet, Catch me up, Gaps check, Exam day plan, Grade calculator, Paper, Discussion post, Research, Presentation.</p>
 
         <div class="duo">
           <article class="card reveal">
             <div class="card-vis" aria-hidden="true">
               <div class="v-paper">
-                <div class="v-block"><span class="tag">You</span><i class="w90"></i><i class="w100"></i><i class="w60"></i></div>
-                <div class="v-block"><span class="tag">You</span><i class="w100"></i><i class="w75"></i></div>
+                <div class="v-block"><i class="w90"></i><i class="w100"></i><i class="w60"></i></div>
+                <div class="v-block"><i class="w100"></i><i class="w75"></i></div>
                 <div class="v-block is-ai"><span class="tag">AI draft</span><i class="w95"></i><i class="w80"></i><i class="w40"></i></div>
               </div>
             </div>
             <h3>A writing coach that leaves the thinking to you.</h3>
-            <p>The coach asks questions. Your answers become the ideas, then the outline, then the paper. Every paragraph is labelled as yours or AI drafted, and you can switch AI drafting off.</p>
+            <p>The coach asks questions. Your answers become the ideas, then the outline, then the paper. Anything the AI drafts is marked, and you can switch AI drafting off.</p>
           </article>
           <article class="card reveal">
             <div class="card-vis" aria-hidden="true">
@@ -270,7 +311,7 @@
               </div>
             </div>
             <h3>It reads the syllabus so you do not have to twice.</h3>
-            <p>Add your syllabus and class files. Ovelo keeps track of what is due and when, and uses it when you ask a question or plan for a test.</p>
+            <p>Add your syllabus and class files. Ovelo pulls out the grading, exam dates and class rules, and uses them when you ask a question. Connect your Canvas calendar to see what is due.</p>
           </article>
         </div>
         <p class="sample-note">Samples with made-up class content.</p>
@@ -281,9 +322,9 @@
     <section class="section" id="privacy" aria-labelledby="privacy-h">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="stamp"><span class="stamp-t">00:03</span>Privacy</p>
+          <p class="stamp"><span class="stamp-t">00:04</span>Privacy</p>
           <h2 id="privacy-h">Your audio stays on your computer.</h2>
-          <p class="sec-sub">Here is exactly what goes where.</p>
+          <p class="sec-sub">Here is what happens to a lecture.</p>
         </div>
 
         <div class="flow reveal" role="group" aria-label="Where your data goes">
@@ -295,20 +336,14 @@
               <li><span class="f-k">03</span><h3>Transcript</h3><p>Made on your device. No audio is sent out to do it.</p></li>
             </ol>
           </div>
-          <div class="flow-gate" aria-hidden="true"><span>Text only</span></div>
+          <div class="flow-gate" aria-hidden="true"><span>Never audio</span></div>
           <div class="flow-out">
             <p class="flow-cap">Leaves your computer</p>
             <ol class="flow-nodes" start="4">
-              <li><span class="f-k">04</span><h3>Text to the AI</h3><p>Words from your notes go to Claude, the AI model Ovelo uses, to write a summary, answer a question, or make a study tool.</p></li>
+              <li><span class="f-k">04</span><h3>Text to the AI</h3><p>Words from your lectures and class files go to Claude, the AI model Ovelo uses, to write your notes, answer a question, or run a Shortcut. If you add a scanned page or a photo, that page is sent too, so it can be read.</p></li>
             </ol>
           </div>
         </div>
-
-        <ul class="claims">
-          <li class="reveal"><h3>Your recordings.</h3><p>Audio is a file on your own machine. Ovelo never sends it anywhere.</p></li>
-          <li class="reveal"><h3>Your device does the listening.</h3><p>Speech is turned into text locally, not on someone else&rsquo;s server.</p></li>
-          <li class="reveal"><h3>Text, and only what is needed.</h3><p>The AI sees words, never sound. If you add a scanned page or a photo, that page is sent so it can be read.</p></li>
-        </ul>
 
         <p class="rule reveal">Recording rules differ by school and by instructor. Follow yours, and ask before you record if you are not sure.</p>
       </div>
@@ -318,17 +353,17 @@
     <section class="section" id="faq" aria-labelledby="faq-h">
       <div class="wrap faq-grid">
         <div class="sec-head reveal">
-          <p class="stamp"><span class="stamp-t">00:04</span>Questions</p>
+          <p class="stamp"><span class="stamp-t">00:05</span>Questions</p>
           <h2 id="faq-h">Fair questions.</h2>
         </div>
         <div class="faq reveal">
           <details open>
             <summary>Is it private?</summary>
-            <p>Your audio is saved on your own computer and is never uploaded. Transcription happens on your device. What leaves is text, sent to Claude so it can write a summary, answer a question, or make a study tool. A scanned page or photo you add yourself is also sent so it can be read.</p>
+            <p>Your audio is saved on your own computer and is never uploaded. Transcription happens on your device. What leaves is text, sent to Claude so it can write a summary, answer a question, or run a Shortcut. A scanned page or photo you add yourself is also sent so it can be read.</p>
           </details>
           <details>
             <summary>Does recording work offline?</summary>
-            <p>Yes. After first-time setup, recording and transcription run on your computer with no connection. You need the internet for summaries, answers, and the study tools.</p>
+            <p>Yes. After first-time setup, recording and transcription run on your computer with no connection. You need the internet for summaries, answers, and Shortcuts.</p>
           </details>
           <details>
             <summary>What does it cost?</summary>
@@ -336,7 +371,7 @@
           </details>
           <details>
             <summary>Which devices does it run on?</summary>
-            <p>Today Ovelo runs on your own computer, which is where the recording and transcription happen. The exact list of supported devices is not final yet, so we are not going to guess here.</p>
+            <p>At launch, Macs with Apple silicon (M1 or later). The recording and the transcription both happen on that Mac.</p>
           </details>
           <details>
             <summary>Is this a way to skip class?</summary>
@@ -356,7 +391,7 @@
         <div class="get-box reveal">
           <h2 id="get-h">Put the pen down.<br>Look up.</h2>
           <p>Record your next lecture with Ovelo and study from your own notes.</p>
-          <a class="btn btn-primary btn-lg" data-cta aria-disabled="true">Coming soon</a>
+          <a class="btn btn-primary btn-lg" data-cta>Coming soon</a>
         </div>
       </div>
     </section>
@@ -373,7 +408,7 @@
       </div>
       <nav class="foot-links" aria-label="Footer">
         <a href="#how">How it works</a>
-        <a href="#tools">Study tools</a>
+        <a href="#shortcuts">Shortcuts</a>
         <a href="#faq">Questions</a>
         <a href="#about">About</a>
         <a href="privacy">Privacy</a>
