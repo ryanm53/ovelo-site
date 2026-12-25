@@ -4,14 +4,13 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 1. Main button: label and link come from each page's own <html> tag.
-  //    With no link set, the buttons stay dimmed and cannot be clicked.
+  //    With no link set they are plain labels (style.css), not links.
   var label = root.getAttribute('data-cta-label');
   var href = root.getAttribute('data-cta-href');
   document.querySelectorAll('[data-cta]').forEach(function (a) {
     if (label) a.textContent = label;
-    if (!href) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); return; }
+    if (!href) return;
     a.setAttribute('href', href);
-    a.removeAttribute('aria-disabled');
     if (/^https?:/i.test(href)) a.setAttribute('rel', 'noopener');
   });
 
